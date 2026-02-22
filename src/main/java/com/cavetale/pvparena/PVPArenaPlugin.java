@@ -101,6 +101,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.potion.PotionEffectTypeCategory;
 import org.bukkit.util.Vector;
 import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import static com.cavetale.core.font.Unicode.tiny;
@@ -1678,20 +1679,49 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
     }
 
     /**
-     * Here we assume that lingering potions are always evil.
+     * Cancel the effect of evil potions on teammates or benefitial
+     * potions on enemies.
+     *
+     * We assume that each cloud only has either harmful or beneficial
+     * effects.  This may not be the case for Turtle Master.
      */
     @EventHandler(ignoreCancelled = true)
     private void onAreaEffectCloudApply(AreaEffectCloudApplyEvent event) {
         if (tag.state != ArenaState.PLAY) return;
         if (!(event.getEntity().getSource() instanceof Player thrower)) return;
+        PotionEffectTypeCategory category = PotionEffectTypeCategory.NEUTRAL;
+        if (event.getEntity().getBasePotionType() != null) {
+            for (PotionEffect potionEffect : event.getEntity().getBasePotionType().getPotionEffects()) {
+                category = potionEffect.getType().getCategory();
+            }
+        }
+        for (PotionEffect potionEffect : event.getEntity().getCustomEffects()) {
+            category = potionEffect.getType().getCategory();
+        }
         for (Iterator<LivingEntity> iter = event.getAffectedEntities().iterator(); iter.hasNext();) {
             if (!(iter.next() instanceof Player target)) continue;
             if (tag.useSquads) {
-                Squad a = getSquad(thrower);
-                Squad b = getSquad(target);
-                if (a.equals(b)) iter.remove();
+                final Squad a = getSquad(thrower);
+                final Squad b = getSquad(target);
+                if (a.equals(b)) {
+                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                        iter.remove();
+                    }
+                } else {
+                    if (category == PotionEffectTypeCategory.BENEFICIAL) {
+                        iter.remove();
+                    }
+                }
             } else {
-                if (target.equals(thrower)) iter.remove();
+                if (target.equals(thrower)) {
+                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                        iter.remove();
+                    }
+                } else {
+                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                        iter.remove();
+                    }
+                }
             }
         }
     }
