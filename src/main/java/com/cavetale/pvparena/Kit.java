@@ -319,7 +319,36 @@ public enum Kit {
         @Override public List<ItemStack> getRespawnItems() {
             return List.of(new ItemStack(Material.WIND_CHARGE, 8));
         }
-    }
+    },
+    SPEARMAN {
+        @Override public String getDescription() {
+            return "Impale your enemies with a pointy stick.";
+        }
+        @Override public ItemStack getIcon() {
+            return new ItemStack(Material.DIAMOND_SPEAR);
+        }
+        @Override public Map<EquipmentSlot, ItemStack> getEquipmentItems() {
+            return Map.of(
+                HAND, item(
+                    Material.DIAMOND_SPEAR,
+                    Map.of(
+                        Enchantment.LUNGE, 3,
+                        Enchantment.SHARPNESS, 4,
+                        Enchantment.KNOCKBACK, 3
+                    )
+                ),
+                HEAD, item(Material.DIAMOND_HELMET, Map.of(Enchantment.PROTECTION, 2)),
+                CHEST, item(Material.DIAMOND_CHESTPLATE, Map.of(Enchantment.PROTECTION, 2)),
+                LEGS, item(Material.DIAMOND_LEGGINGS, Map.of(Enchantment.PROTECTION, 2)),
+                FEET, item(Material.DIAMOND_BOOTS, Map.of(Enchantment.PROTECTION, 2))
+            );
+        }
+        @Override public List<ItemStack> getRespawnItems() {
+            return List.of(
+                potion(Material.POTION, PotionType.STRONG_SWIFTNESS)
+            );
+        }
+    },
     ;
 
     public abstract ItemStack getIcon();
