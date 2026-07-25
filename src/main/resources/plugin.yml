@@ -17,6 +17,7 @@ depend:
 - AFK
 - Creative
 - Area
+- Kit
 softdepend: []
 
 commands:
