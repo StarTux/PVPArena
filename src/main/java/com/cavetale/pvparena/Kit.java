@@ -64,11 +64,13 @@ public enum Kit {
             return new ItemStack(Material.NETHERITE_AXE);
         }
         @Override public Map<EquipmentSlot, ItemStack> getEquipmentItems() {
-            return Map.of(HAND, item(Material.NETHERITE_AXE, Map.of(Enchantment.SHARPNESS, 5)),
-                          HEAD, item(Material.DIAMOND_HELMET, Map.of(Enchantment.PROTECTION, 4)),
-                          CHEST, item(Material.DIAMOND_CHESTPLATE, Map.of(Enchantment.PROTECTION, 4, Enchantment.THORNS, 1)),
-                          LEGS, item(Material.DIAMOND_LEGGINGS, Map.of(Enchantment.PROTECTION, 4, Enchantment.THORNS, 1)),
-                          FEET, item(Material.DIAMOND_BOOTS, Map.of(Enchantment.PROTECTION, 4)));
+            return Map.of(
+                HAND, item(Material.NETHERITE_AXE, Map.of(Enchantment.SHARPNESS, 5, Enchantment.KNOCKBACK, 2)),
+                HEAD, item(Material.DIAMOND_HELMET, Map.of(Enchantment.PROTECTION, 4)),
+                CHEST, item(Material.DIAMOND_CHESTPLATE, Map.of(Enchantment.PROTECTION, 4, Enchantment.THORNS, 1)),
+                LEGS, item(Material.DIAMOND_LEGGINGS, Map.of(Enchantment.PROTECTION, 4, Enchantment.THORNS, 1)),
+                FEET, item(Material.DIAMOND_BOOTS, Map.of(Enchantment.PROTECTION, 4))
+            );
         }
         @Override public List<ItemStack> getRespawnItems() {
             return List.of(potion(Material.SPLASH_POTION, PotionType.STRONG_SLOWNESS));
