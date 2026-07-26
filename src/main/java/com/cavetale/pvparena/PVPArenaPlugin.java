@@ -1755,7 +1755,11 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             event.setCancelled(true);
             return;
         }
-        player.setCooldown(mat, 100);
+        if (gladiator.kit == Kit.HEALER) {
+            player.setCooldown(mat, 200);
+        } else {
+            player.setCooldown(mat, 100);
+        }
         event.setShouldConsume(false);
     }
 

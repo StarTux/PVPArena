@@ -231,10 +231,7 @@ public enum Kit {
                 HEAD, leather(Material.LEATHER_HELMET, c, Map.of(Enchantment.PROTECTION, 5)),
                 HAND, item(
                     Material.COPPER_SWORD,
-                    Map.of(
-                        Enchantment.SHARPNESS, 4,
-                        Enchantment.FIRE_ASPECT, 1
-                    )
+                    Map.of(Enchantment.SHARPNESS, 3)
                 ),
                 CHEST, leather(Material.LEATHER_CHESTPLATE, c, Map.of(Enchantment.PROTECTION, 5)),
                 LEGS, leather(Material.LEATHER_LEGGINGS, c, Map.of(Enchantment.PROTECTION, 5)),
@@ -243,17 +240,7 @@ public enum Kit {
         }
         @Override public List<ItemStack> getInventoryItems() {
             return List.of(
-                potion(Material.LINGERING_POTION, PotionType.STRONG_HEALING),
-                potion(Material.POTION, 1, text("Healer Potion", RED),
-                       List.of(PotionEffectType.REGENERATION),
-                       List.of(ofSeconds(3)),
-                       List.of(3)
-                ),
-                potion(Material.POTION, 1, text("Healer Potion", RED),
-                       List.of(PotionEffectType.REGENERATION),
-                       List.of(ofSeconds(3)),
-                       List.of(3)
-                ),
+                potion(Material.LINGERING_POTION, PotionType.HEALING),
                 potion(Material.POTION, 1, text("Healer Potion", RED),
                        List.of(PotionEffectType.REGENERATION),
                        List.of(ofSeconds(3)),
