@@ -836,7 +836,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         int maxDistance = 0;
         Cuboid result = spawns.get(0);
         for (Cuboid spawn : spawns) {
-            if (usedSpawns.contains(spawns)) continue;
+            if (usedSpawns.contains(spawn)) continue;
             int minDistance = 0;
             Cuboid nearestSpawn = null;
             for (Cuboid usedSpawn : usedSpawns) {
