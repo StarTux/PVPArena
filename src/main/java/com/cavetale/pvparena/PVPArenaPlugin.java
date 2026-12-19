@@ -106,7 +106,6 @@ import org.bukkit.plugin.IllegalPluginAccessException;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
-import org.bukkit.potion.PotionEffectTypeCategory;
 import org.bukkit.util.Vector;
 import static com.cavetale.core.font.Unicode.tiny;
 import static com.cavetale.core.util.CamelCase.snakeToCamelCase;
@@ -1723,14 +1722,14 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
     private void onAreaEffectCloudApply(AreaEffectCloudApplyEvent event) {
         if (tag.state != ArenaState.PLAY) return;
         if (!(event.getEntity().getSource() instanceof Player thrower)) return;
-        PotionEffectTypeCategory category = PotionEffectTypeCategory.NEUTRAL;
+        PotionEffectType.Category category = PotionEffectType.Category.NEUTRAL;
         if (event.getEntity().getBasePotionType() != null) {
             for (PotionEffect potionEffect : event.getEntity().getBasePotionType().getPotionEffects()) {
-                category = potionEffect.getType().getCategory();
+                category = potionEffect.getType().getEffectCategory();
             }
         }
         for (PotionEffect potionEffect : event.getEntity().getCustomEffects()) {
-            category = potionEffect.getType().getCategory();
+            category = potionEffect.getType().getEffectCategory();
         }
         for (Iterator<LivingEntity> iter = event.getAffectedEntities().iterator(); iter.hasNext();) {
             if (!(iter.next() instanceof Player target)) continue;
@@ -1738,21 +1737,21 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                 final Squad a = getSquad(thrower);
                 final Squad b = getSquad(target);
                 if (a.equals(b)) {
-                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                    if (category == PotionEffectType.Category.HARMFUL) {
                         iter.remove();
                     }
                 } else {
-                    if (category == PotionEffectTypeCategory.BENEFICIAL) {
+                    if (category == PotionEffectType.Category.BENEFICIAL) {
                         iter.remove();
                     }
                 }
             } else {
                 if (target.equals(thrower)) {
-                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                    if (category == PotionEffectType.Category.HARMFUL) {
                         iter.remove();
                     }
                 } else {
-                    if (category == PotionEffectTypeCategory.BENEFICIAL) {
+                    if (category == PotionEffectType.Category.BENEFICIAL) {
                         iter.remove();
                     }
                 }
