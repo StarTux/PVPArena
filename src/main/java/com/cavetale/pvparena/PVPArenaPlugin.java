@@ -79,7 +79,6 @@ import org.bukkit.event.entity.AreaEffectCloudApplyEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
-import org.bukkit.event.entity.EntityDamageEvent.DamageModifier;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.entity.EntityPotionEffectEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
@@ -1383,7 +1382,6 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         return null;
     }
 
-    @SuppressWarnings("deprecation")
     @EventHandler(ignoreCancelled = true, priority = EventPriority.LOW)
     private void onEntityDamageByEntity(EntityDamageByEntityEvent event) {
         if (event.getEntity() instanceof Hanging) {
@@ -1394,7 +1392,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             event.setCancelled(true);
             return;
         }
-        if (event.getDamager() instanceof Firework firework && event.getEntity().equals(firework.getBoostedEntity())) {
+        if (event.getDamager() instanceof Firework firework && event.getEntity().equals(firework.getAttachedTo())) {
             event.setCancelled(true);
             return;
         }
@@ -1428,10 +1426,10 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                 return;
             }
             if (event.getDamager() instanceof AbstractArrow && tag.specialRule == SpecialRule.ARROW_DOUBLE_DAMAGE) {
-                event.setDamage(DamageModifier.BASE, event.getDamage(DamageModifier.BASE) * 2.0);
+                event.setDamage(event.getDamage() * 2.0);
             }
             if (event.getDamager() instanceof AbstractArrow && tag.specialRule == SpecialRule.ARROW_NO_DAMAGE) {
-                event.setDamage(DamageModifier.BASE, 0.0);
+                event.setDamage(0.0);
             }
             if (event.getDamager() instanceof Wolf wolf) {
                 if (tag.useSquads) {
