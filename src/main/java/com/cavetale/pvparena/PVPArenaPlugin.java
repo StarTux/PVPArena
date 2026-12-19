@@ -363,6 +363,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                                              text("Nobody survives", RED)));
                 target.sendMessage(text("Draw! Nobody survives", RED));
             }
+            this.winners = List.of();
             endGame();
             return;
         }
