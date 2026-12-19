@@ -1469,11 +1469,11 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                 }
                 if (tag.winRule == WinRule.MOLE) {
                     if (Objects.equals(damager.getUniqueId(), tag.moleUuid)) {
-                        event.setDamage(event.getFinalDamage() * 2.0);
+                        event.setDamage(event.getDamage() * 2.0);
                     } else if (Objects.equals(damaged.getUniqueId(), tag.moleUuid)) {
-                        event.setDamage(event.getFinalDamage() * 0.5);
+                        event.setDamage(event.getDamage() * 0.5);
                     } else {
-                        event.setDamage(event.getFinalDamage() * 0.25);
+                        event.setDamage(event.getDamage() * 0.25);
                     }
                 }
             }
