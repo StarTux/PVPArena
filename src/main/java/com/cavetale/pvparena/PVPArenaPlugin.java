@@ -706,6 +706,18 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
     protected void startGame(BuildWorld buildWorld, World localWorldCopy, WinRule winRule, SpecialRule specialRule) {
         loadingWorld = false;
         MapVote.stop(MINIGAME_TYPE);
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (!spectators.contains(player.getUniqueId()) && AFKPlugin.isAfk(player)) {
+                spectators.add(player.getUniqueId());
+                player.sendMessage(text("You were marked as spectator due to inactivity", YELLOW));
+            }
+        }
+        final List<Player> eligible = getEligible();
+        if (eligible.size() < (tag.debug ? 1 : 2)) {
+            log("Not enough players: " + eligible.size());
+            deleteWorld(localWorldCopy);
+            return;
+        }
         tag.worldName = localWorldCopy.getName();
         tag.buildWorldPath = buildWorld.getPath();
         currentBuildWorld = buildWorld;
@@ -721,10 +733,6 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                 teleport(player, world.getSpawnLocation());
                 player.setWorldBorder(fakeWorldBorder);
             }
-            if (!spectators.contains(player.getUniqueId()) && AFKPlugin.isAfk(player)) {
-                spectators.add(player.getUniqueId());
-                player.sendMessage(text("You were marked as spectator due to inactivity", YELLOW));
-            }
             if (spectators.contains(player.getUniqueId())) {
                 preparePlayer(player);
                 player.setGameMode(GameMode.SPECTATOR);
@@ -732,7 +740,6 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         }
         tag.gladiators.clear();
         tag.limitedLives = tag.winRule == WinRule.LAST_SURVIVOR;
-        List<Player> eligible = getEligible();
         Collections.shuffle(eligible);
         tag.moleUuid = tag.winRule == WinRule.MOLE ? eligible.get(random.nextInt(eligible.size())).getUniqueId() : null;
         tag.useSquads = switch (eligible.size()) {
