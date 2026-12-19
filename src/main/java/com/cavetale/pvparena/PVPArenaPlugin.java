@@ -1718,7 +1718,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
                         iter.remove();
                     }
                 } else {
-                    if (category == PotionEffectTypeCategory.HARMFUL) {
+                    if (category == PotionEffectTypeCategory.BENEFICIAL) {
                         iter.remove();
                     }
                 }
