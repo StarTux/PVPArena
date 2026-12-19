@@ -6,8 +6,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public final class Tag implements Serializable {
-    protected ArenaState state = ArenaState.IDLE;
+/**
+ * Json serialized state of one match.  This is saved so that running
+ * games can resume when the plugin is reloaded.
+ */
+public final class GameTag implements Serializable {
+    protected GameState state = GameState.INIT;
     protected int gameTime = 0;
     protected boolean suddenDeath = false;
     protected boolean warmUp = false;
@@ -19,20 +23,8 @@ public final class Tag implements Serializable {
     protected SpecialRule specialRule = SpecialRule.NONE;
     protected Map<UUID, Gladiator> gladiators = new HashMap<>();
     protected boolean limitedLives = false;
-    protected boolean event = false;
-    protected boolean pause = false;
     protected long shuffleCooldown; // epoch
     protected UUID moleUuid;
     protected boolean useSquads;
     protected List<Squad> squads;
-    protected Map<UUID, Integer> scores = new HashMap<>();
-    protected boolean debug;
-
-    protected int getScore(UUID uuid) {
-        return scores.getOrDefault(uuid, 0);
-    }
-
-    public void addScore(UUID uuid, int score) {
-        scores.put(uuid, Math.max(0, getScore(uuid) + score));
-    }
 }

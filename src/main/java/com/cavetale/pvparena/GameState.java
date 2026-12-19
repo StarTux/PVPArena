@@ -1,7 +1,7 @@
 package com.cavetale.pvparena;
 
-public enum ArenaState {
-    IDLE,
+public enum GameState {
+    INIT,
     PLAY,
     END;
 }

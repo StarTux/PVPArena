@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import net.kyori.adventure.text.Component;
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.entity.Player;
@@ -26,6 +25,7 @@ import static net.kyori.adventure.text.format.TextDecoration.*;
 
 @RequiredArgsConstructor
 public final class KitMenu {
+    private final Game game;
     private final Player player;
     private final Gladiator gladiator;
 
@@ -36,7 +36,7 @@ public final class KitMenu {
         Gui gui = new Gui(plugin());
         int nextIndex = 0;
         for (Kit kit : Kit.values()) {
-            if (plugin().tag.winRule == WinRule.LAST_SURVIVOR) {
+            if (game.tag.winRule == WinRule.LAST_SURVIVOR) {
                 if (kit == Kit.ROCKETEER) continue;
             }
             ItemStack icon = kit.getIcon();
@@ -83,12 +83,12 @@ public final class KitMenu {
                 player.getInventory().clear();
                 kit.apply(player);
                 player.playSound(player.getLocation(), Sound.BLOCK_LEVER_CLICK, SoundCategory.MASTER, 1.0f, 1.0f);
-                if (plugin().tag.useSquads) {
-                    Squad squad = plugin().getSquad(player);
+                if (game.tag.useSquads) {
+                    Squad squad = game.getSquad(player);
                     if (squad != null) {
-                        for (Player other : Bukkit.getOnlinePlayers()) {
-                            if (plugin().getSquad(other) == squad) {
-                                other.sendMessage(textOfChildren(plugin().PVP,
+                        for (Player other : game.getWorld().getPlayers()) {
+                            if (game.getSquad(other) == squad) {
+                                other.sendMessage(textOfChildren(PVPArenaPlugin.PVP,
                                                                  text(" " + player.getName() + " picked "),
                                                                  ItemKinds.icon(kit.getIcon()),
                                                                  text(" " + kit.getDisplayName(), GOLD)));

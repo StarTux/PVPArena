@@ -16,7 +16,7 @@ public final class SpectatorCommand implements CommandExecutor {
     public boolean onCommand(final CommandSender sender, final Command command, final String alias, final String[] args) {
         if (!(sender instanceof Player)) return true;
         Player player = (Player) sender;
-        if (plugin.toggleSpectatorMode(player)) {
+        if (plugin.getGames().toggleSpectatorMode(player)) {
             player.sendMessage(text("Marked as spectator", GREEN));
         } else {
             player.sendMessage(text("Marked as player", GREEN));
