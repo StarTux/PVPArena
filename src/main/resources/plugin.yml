@@ -34,7 +34,7 @@ commands:
     description: Player command
     permission: pvparena.pvparena
     usage: |-
-      /pvparena vote
+      /pvparena
 
   pvpadmin:
     aliases: [pvpadm]
