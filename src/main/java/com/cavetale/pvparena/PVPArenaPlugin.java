@@ -1185,7 +1185,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         Squad playerSquad = playerGladiator != null && tag.useSquads
             ? tag.squads.get(playerGladiator.squad) : null;
         if (spectators.contains(player.getUniqueId())) {
-            ls.add(text("Specating (/spec)", YELLOW));
+            ls.add(text("Spectating (/spec)", YELLOW));
         }
         if (tag.state == ArenaState.PLAY) {
             if (playerSquad != null) {

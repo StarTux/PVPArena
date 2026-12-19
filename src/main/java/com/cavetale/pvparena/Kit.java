@@ -122,7 +122,7 @@ public enum Kit {
     },
     CROSSBOWMAN {
         @Override public String getDescription() {
-            return "Rain down a hailstorm of arrows with yoru fast charging dual crossbows.";
+            return "Rain down a hailstorm of arrows with your fast charging dual crossbows.";
         }
         @Override public ItemStack getIcon() {
             return new ItemStack(Material.CROSSBOW);
@@ -263,7 +263,7 @@ public enum Kit {
     },
     ROCKETEER {
         @Override public String getDescription() {
-            return "Soar throug the skies and stomp your enemies into the ground.";
+            return "Soar through the skies and stomp your enemies into the ground.";
         }
         @Override public ItemStack getIcon() {
             return new ItemStack(Material.FIREWORK_ROCKET);
