@@ -30,7 +30,7 @@ public final class KitItem {
                                       text("There are many PvP kits", GRAY),
                                       text("to choose from.", GRAY),
                                       text(""),
-                                      textOfChildren(Mytems.MOUSE_LEFT, text(" Open the Kit Menu", GRAY))));
+                                      textOfChildren(Mytems.MOUSE_RIGHT, text(" Open the Kit Menu", GRAY))));
                 meta.getPersistentDataContainer().set(getIdKey(), STRING, getIdValue());
             });
         return item;
