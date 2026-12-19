@@ -45,7 +45,7 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
-import org.bukkit.GameRule;
+import org.bukkit.GameRules;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -434,8 +434,8 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         if (tag.gameTime == WARM_UP_TICKS) {
             log("Warmup End");
             tag.warmUp = false;
-            world.setGameRule(GameRule.PVP, true);
-            world.setGameRule(GameRule.FALL_DAMAGE, true);
+            world.setGameRule(GameRules.PVP, true);
+            world.setGameRule(GameRules.FALL_DAMAGE, true);
             for (Player target : world.getPlayers()) {
                 target.playSound(target.getLocation(), Sound.ITEM_GOAT_HORN_SOUND_2, 1.0f, 1.0f);
                 target.showTitle(Title.title(text("Fight!", DARK_RED),
@@ -824,8 +824,8 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         log("State PLAY");
         tag.state = ArenaState.PLAY;
         log("Warmup Start");
-        world.setGameRule(GameRule.PVP, false);
-        world.setGameRule(GameRule.FALL_DAMAGE, false);
+        world.setGameRule(GameRules.PVP, false);
+        world.setGameRule(GameRules.FALL_DAMAGE, false);
         tag.gameTime = 0;
         tag.suddenDeath = false;
         tag.warmUp = true;
@@ -1331,15 +1331,15 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         }
         world = localWorldCopy;
         world.setAutoSave(false);
-        world.setGameRule(GameRule.DO_MOB_SPAWNING, false);
-        world.setGameRule(GameRule.MOB_GRIEFING, false);
-        world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
-        world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
-        world.setGameRule(GameRule.DO_FIRE_TICK, false);
-        world.setGameRule(GameRule.FIRE_DAMAGE, true);
-        world.setGameRule(GameRule.SHOW_DEATH_MESSAGES, true);
-        world.setGameRule(GameRule.DO_IMMEDIATE_RESPAWN, false);
-        world.setGameRule(GameRule.NATURAL_REGENERATION, false);
+        world.setGameRule(GameRules.SPAWN_MOBS, false);
+        world.setGameRule(GameRules.MOB_GRIEFING, false);
+        world.setGameRule(GameRules.ADVANCE_TIME, false);
+        world.setGameRule(GameRules.ADVANCE_WEATHER, false);
+        world.setGameRule(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER, 0);
+        world.setGameRule(GameRules.FIRE_DAMAGE, true);
+        world.setGameRule(GameRules.SHOW_DEATH_MESSAGES, true);
+        world.setGameRule(GameRules.IMMEDIATE_RESPAWN, false);
+        world.setGameRule(GameRules.NATURAL_HEALTH_REGENERATION, false);
         world.setDifficulty(Difficulty.EASY);
         loadAreasFile();
     }
