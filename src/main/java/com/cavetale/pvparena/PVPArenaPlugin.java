@@ -462,8 +462,8 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             for (Player player : alives) {
                 if (zombieCount >= 30) break;
                 Location loc = player.getLocation();
-                Vector vec = new Vector(random.nextDouble(), 0.0, random.nextDouble());
-                vec = vec.normalize().multiply(10.0);
+                final double angle = random.nextDouble() * 2.0 * Math.PI;
+                Vector vec = new Vector(Math.cos(angle) * 10.0, 0.0, Math.sin(angle) * 10.0);
                 loc = loc.add(vec);
                 Block block = loc.getBlock();
                 for (int i = 0; i < 4; i += 1) {
