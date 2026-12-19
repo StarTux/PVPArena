@@ -26,6 +26,7 @@ import java.io.File;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -1065,8 +1066,16 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         for (Cuboid cuboid : spawns) {
             set.addAll(cuboid.enumerate());
         }
+        List<Vec3i> result = filterSpawnVectors(set);
+        if (result.isEmpty()) {
+            return List.of(Vec3i.of(world.getSpawnLocation()));
+        }
+        return result;
+    }
+
+    private List<Vec3i> filterSpawnVectors(Collection<Vec3i> vectors) {
         List<Vec3i> result = new ArrayList<>();
-        for (Vec3i vec : set) {
+        for (Vec3i vec : vectors) {
             Block block = vec.toBlock(world);
             Block below = block.getRelative(0, -1, 0);
             Block above = block.getRelative(0, 1, 0);
@@ -1078,9 +1087,6 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             var bb = bbs.iterator().next();
             if (bb.getWidthX() != 1.0 || bb.getWidthZ() != 1.0 || bb.getHeight() != 1.0) continue;
             result.add(vec);
-        }
-        if (result.isEmpty()) {
-            return List.of(Vec3i.of(world.getSpawnLocation()));
         }
         return result;
     }
@@ -1136,7 +1142,10 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         if (gladiator == null) return findSpawnLocation();
         if (spawns.isEmpty()) return findSpawnLocation();
         Squad squad = tag.squads.get(gladiator.squad);
-        Vec3i vector = findSpawnVector(squad.spawn.enumerate());
+        final List<Vec3i> allVectors = squad.spawn.enumerate();
+        final List<Vec3i> goodVectors = filterSpawnVectors(allVectors);
+        // Stay within the squad spawn even if no space is ideal
+        Vec3i vector = findSpawnVector(goodVectors.isEmpty() ? allVectors : goodVectors);
         Location location = world.getBlockAt(vector.x, vector.y, vector.z).getLocation();
         location = location.add(0.5, 0.1, 0.5);
         location.setYaw((float) (random.nextDouble() * 360.0));
