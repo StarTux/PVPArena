@@ -170,6 +170,7 @@ public final class PVPAdminCommand extends AbstractCommand<PVPArenaPlugin> {
 
     private void scoreReset(CommandSender sender) {
         plugin.tag.scores.clear();
+        plugin.saveTag();
         plugin.computeHighscore();
         sender.sendMessage(text("Scores reset", AQUA));
     }
