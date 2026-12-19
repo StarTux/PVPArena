@@ -22,6 +22,7 @@ import com.winthier.creative.review.MapReview;
 import com.winthier.creative.vote.MapVote;
 import com.winthier.creative.vote.MapVoteResult;
 import com.winthier.title.TitlePlugin;
+import io.papermc.paper.event.player.AsyncPlayerSpawnLocationEvent;
 import java.io.File;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -35,6 +36,8 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
@@ -99,12 +102,12 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent.TeleportCause;
 import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.IllegalPluginAccessException;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionEffectTypeCategory;
 import org.bukkit.util.Vector;
-import org.spigotmc.event.player.PlayerSpawnLocationEvent;
 import static com.cavetale.core.font.Unicode.tiny;
 import static com.cavetale.core.util.CamelCase.snakeToCamelCase;
 import static com.winthier.creative.file.Files.deleteWorld;
@@ -1345,12 +1348,23 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
     }
 
     @EventHandler
-    private void onPlayerSpawnLocation(PlayerSpawnLocationEvent event) {
-        if (tag.state != ArenaState.IDLE && world != null) {
-            event.setSpawnLocation(spread(world.getSpawnLocation()));
-        } else {
-            event.setSpawnLocation(spread(lobbyWorld.getSpawnLocation()));
+    private void onAsyncPlayerSpawnLocation(final AsyncPlayerSpawnLocationEvent event) {
+        try {
+            final Location location = Bukkit.getScheduler().callSyncMethod(this, this::getJoinLocation).get();
+            event.setSpawnLocation(location);
+        } catch (final InterruptedException exception) {
+            Thread.currentThread().interrupt();
+        } catch (final CancellationException | IllegalPluginAccessException exception) {
+            // The plugin was disabled while the player was joining.
+        } catch (final ExecutionException exception) {
+            throw new IllegalStateException("Could not resolve spawn location", exception.getCause());
         }
+    }
+
+    private Location getJoinLocation() {
+        return tag.state != ArenaState.IDLE && world != null
+            ? spread(world.getSpawnLocation())
+            : spread(lobbyWorld.getSpawnLocation());
     }
 
     private static Player getPlayerDamager(Entity damager) {
