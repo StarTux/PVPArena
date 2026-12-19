@@ -313,10 +313,8 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         Collections.shuffle(gladiators);
         for (Gladiator it : gladiators) {
             Player player = it.getPlayer();
-            if (player == null) {
-                tag.gladiators.remove(it.uuid);
-                continue;
-            }
+            if (player == null && !it.quit) it.quitGame();
+            if (it.quit) continue;
             tickPlayer(it, player);
             if (!it.gameOver) {
                 aliveGladiators.add(it);
@@ -422,7 +420,8 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             return;
         }
         if (tag.winRule == WinRule.MOLE) {
-            if (tag.moleUuid == null || tag.gladiators.get(tag.moleUuid) == null) {
+            final Gladiator moleGladiator = tag.moleUuid != null ? tag.gladiators.get(tag.moleUuid) : null;
+            if (moleGladiator == null || moleGladiator.quit) {
                 tag.moleUuid = aliveGladiators.get(random.nextInt(aliveGladiators.size())).uuid;
             } else {
                 Player mole = Bukkit.getPlayer(tag.moleUuid);
@@ -543,7 +542,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         List<Gladiator> gladiators = new ArrayList<>();
         this.winners = new ArrayList<>();
         for (Gladiator gladiator : tag.gladiators.values()) {
-            if (gladiator.squad != winner.index) continue;
+            if (gladiator.squad != winner.index || gladiator.quit) continue;
             gladiators.add(gladiator);
             this.winners.add(gladiator.uuid);
         }
@@ -577,7 +576,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
         List<Gladiator> gladiators = new ArrayList<>();
         for (Squad winner : winnerSquads) {
             for (Gladiator gladiator : tag.gladiators.values()) {
-                if (gladiator.squad != winner.index) continue;
+                if (gladiator.squad != winner.index || gladiator.quit) continue;
                 gladiators.add(gladiator);
             }
         }
@@ -1289,9 +1288,7 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
     private void onPlayerQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         exit(player);
-        if (tag.state == ArenaState.PLAY) {
-            tag.gladiators.remove(player.getUniqueId());
-        }
+        quitGame(player);
     }
 
     @EventHandler
@@ -1538,9 +1535,15 @@ public final class PVPArenaPlugin extends JavaPlugin implements Listener {
             spectators.add(uuid);
             preparePlayer(player);
             player.setGameMode(GameMode.SPECTATOR);
-            tag.gladiators.remove(uuid);
+            quitGame(player);
             return true;
         }
+    }
+
+    private void quitGame(Player player) {
+        if (tag.state != ArenaState.PLAY) return;
+        final Gladiator gladiator = getGladiator(player);
+        if (gladiator != null) gladiator.quitGame();
     }
 
     protected void loadAreasFile() {

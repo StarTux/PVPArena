@@ -19,6 +19,7 @@ public final class Gladiator implements Serializable {
     protected int kills;
     protected int deaths;
     protected boolean gameOver = false;
+    protected boolean quit = false;
     protected double health;
     protected boolean dead = false;
     protected long respawnCooldown; // epoch
@@ -33,6 +34,15 @@ public final class Gladiator implements Serializable {
         this.uuid = player.getUniqueId();
         this.name = player.getName();
         this.health = player.getHealth();
+    }
+
+    /**
+     * Quitters remain in the game until it ends, but they always lose.
+     */
+    public void quitGame() {
+        quit = true;
+        gameOver = true;
+        lives = 0;
     }
 
     public boolean is(Player player) {
